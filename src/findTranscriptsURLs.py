@@ -8,7 +8,7 @@ from earnings calls of a company, taking as input the company ticker and the num
 """
 
 from bs4 import BeautifulSoup
-from urlparse import urljoin
+from urllib.parse import urljoin
 from login import loginSA
 from os.path import join
 
@@ -37,4 +37,3 @@ if __name__ == "__main__":
     session = loginSA()[1]
     ticker = "AMZN"
     findTranscriptsURLs(session, ticker, 4)
-

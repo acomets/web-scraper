@@ -7,7 +7,7 @@ It uses the tkinter framework.
 
 """
 
-from Tkinter import *
+from tkinter import *
 from os.path import join
 import pandas as pd
 from login import loginSA
@@ -34,7 +34,8 @@ class App:
         self.sectorLabel.grid(row=0, column=0)
 
         self.sector = StringVar(master)
-        self.sectorOptionMenu = apply(OptionMenu, (topframe, self.sector) + tuple(sectors))
+        # Updated from apply() to direct OptionMenu call
+        self.sectorOptionMenu = OptionMenu(topframe, self.sector, *tuple(sectors))
         self.sectorOptionMenu.grid(row=0, column=1, sticky='ew')
         
         self.keywordsLabel = Label(
@@ -87,4 +88,3 @@ app = App(root)
 
 root.mainloop()
 root.destroy() # optional; see description below
-

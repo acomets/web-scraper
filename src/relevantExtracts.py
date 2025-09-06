@@ -10,7 +10,7 @@ Source: https://github.com/trinitybest/Web_Scraping_SeekingAlpha
 
 import requests
 from bs4 import BeautifulSoup
-from urlparse import urljoin
+from urllib.parse import urljoin  # Updated import
 from login import loginSA
 import sys
 import codecs
@@ -61,10 +61,8 @@ def relevantExtracts(session, urls, keywords):
                              "bodyContent": "Unable to retrieve content from URL: " + url})
         #print(bodyAll)
         
-    
-        return extracts
+    return extracts  # Fixed: moved return statement outside the loop
 
 
 if __name__ == "__main__":
     session = loginSA()[1]
-

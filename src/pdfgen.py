@@ -52,10 +52,9 @@ def pdfgen(relevant_extracts, sector, keywords):
     for extract in relevant_extracts:
         Story.append(Paragraph("From %s" % extract["title"], h1))
         Story.append(Paragraph("Published on %s at %s" % (extract["date"], extract["time"]), h1))
-        text = Preformatted(extract["bodyContent"].encode('utf8'), style, maxLineLength=100)
+        # Updated encoding handling for Python 3
+        text = Preformatted(extract["bodyContent"], style, maxLineLength=100)
         Story.append(text)
         Story.append(Spacer(1,0.2*inch))
     
     doc.build(Story)
-    
-

@@ -7,7 +7,6 @@ http://seekingalpha.com
 
 Source: https://github.com/trinitybest/Web_Scraping_SeekingAlpha
 
-
 """
 
 import yaml
@@ -19,11 +18,11 @@ def loginSA():
     #we get data from keys
     filepath = "keys.yaml"
     with open(filepath, 'r') as f:
-        keys = yaml.load(f)
+        keys = yaml.safe_load(f)  # Use safe_load instead of load
 
     #print(keys['username'])
     #print(keys['password'])
-    # Start a session so we can have persistant cookies
+    # Start a session so we can have persistent cookies
     sessionRequests = requests.Session()
 
     loginUrl = "http://seekingalpha.com/account/login"
