@@ -7,7 +7,7 @@ Source: https://github.com/datasets/s-and-p-500-companies
 """
 
 from bs4 import BeautifulSoup
-import urllib2
+import urllib.request
 import csv
 from os import mkdir
 from os.path import exists, join
@@ -15,7 +15,8 @@ from os.path import exists, join
 datadir = join('..', 'data')
 if not exists(datadir):
     mkdir(datadir)
-source_page = urllib2.urlopen('https://en.wikipedia.org/wiki/List_of_S%26P_500_companies').read()
+
+source_page = urllib.request.urlopen('https://en.wikipedia.org/wiki/List_of_S%26P_500_companies').read()
 soup = BeautifulSoup(source_page, 'lxml')
 table = soup.find("table", { "class" : "wikitable sortable" })
 
@@ -24,7 +25,7 @@ header = table.findAll('th')
 if header[0].string != "Ticker symbol" or header[1].string != "Security":
     raise Exception("Can't parse wikipedia's table!")
 
-# Retreive the values in the table
+# Retrieve the values in the table
 records = []
 rows = table.findAll('tr')
 for row in rows:
